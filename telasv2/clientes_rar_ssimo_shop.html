@@ -1,0 +1,408 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clientes — Raríssimo Shop</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#5B21B6',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#4C1D95',
+        'primary-container': '#EDE9FE',
+        'on-primary-container': '#4C1D95',
+        'sidebar': '#191026',
+        'on-sidebar': '#F4F2F8',
+        'sidebar-muted': '#A69BB8',
+        'sidebar-active': '#3A245C',
+        'sidebar-border': '#2B1D40',
+        'background': '#F7F7F9',
+        'on-background': '#111827',
+        'surface': '#FFFFFF',
+        'on-surface': '#111827',
+        'surface-container-low': '#F3F4F6',
+        'surface-container': '#E5E7EB',
+        'on-surface-variant': '#4B5563',
+        'outline': '#9CA3AF',
+        'outline-variant': '#E5E7EB',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+        'info': '#1D4ED8',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E40AF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'metric': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'metric-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'metric-md': ['24px', { lineHeight: '28px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.04em', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Header -->
+    <header class="lg:hidden bg-sidebar text-on-sidebar px-lg py-md flex items-center justify-between border-b border-sidebar-border">
+      <div class="flex items-center gap-md">
+        <button id="mobile-menu-btn" type="button" aria-label="Abrir menu de navegação" class="p-xs rounded text-on-sidebar hover:bg-sidebar-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+        <div class="flex items-center gap-sm">
+          <span class="w-7 h-7 rounded bg-primary text-on-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">storefront</span>
+          </span>
+          <span class="font-title text-title-sm text-on-sidebar" data-design-text-token="title-sm">Raríssimo Shop</span>
+        </div>
+      </div>
+      <span class="font-label text-label-md text-sidebar-muted" data-design-text-token="label-md">Dados de demonstração</span>
+    </header>
+
+    <!-- Mobile Backdrop -->
+    <div id="sidebar-backdrop" class="hidden fixed inset-0 bg-on-background/40 z-30 lg:hidden"></div>
+
+    <!-- Sidebar -->
+    <aside id="app-sidebar" class="hidden lg:flex fixed lg:static inset-y-0 left-0 z-40 w-60 shrink-0 min-h-[1024px] bg-sidebar text-on-sidebar flex-col justify-between border-r border-sidebar-border" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-lg flex flex-col gap-xl">
+        <div class="flex items-center justify-between">
+          <a href="../visao-geral/VisaoGeral.html" class="flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+            <span class="w-9 h-9 rounded-md bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+            </span>
+            <div class="flex flex-col">
+              <span class="font-title text-title-sm text-on-sidebar leading-tight" data-design-text-token="title-sm">Raríssimo Shop</span>
+              <span class="font-label text-label-md text-sidebar-muted" data-design-text-token="label-md">Painel administrativo</span>
+            </div>
+          </a>
+          <button id="mobile-close-btn" type="button" aria-label="Fechar menu" class="lg:hidden p-xs rounded text-sidebar-muted hover:text-on-sidebar focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Navegação principal" class="flex flex-col gap-xs">
+          <span class="px-md py-xs font-label text-label-sm text-sidebar-muted uppercase" data-design-text-token="label-sm">Gestão da loja</span>
+          <a href="../visao-geral/VisaoGeral.html" class="flex items-center gap-md px-md py-sm rounded text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Visão geral</span>
+          </a>
+          <a href="../produtos/Produtos.html" class="flex items-center gap-md px-md py-sm rounded text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="label-lg">Produtos</span>
+          </a>
+          <a href="../pedidos/Pedidos.html" class="flex items-center gap-md px-md py-sm rounded text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+            <span data-design-text-token="label-lg">Pedidos</span>
+          </a>
+          <a href="../clientes/Clientes.html" aria-current="page" class="flex items-center gap-md px-md py-sm rounded bg-sidebar-active text-on-sidebar font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-primary-container" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg">Clientes</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-lg border-t border-sidebar-border flex flex-col gap-xs">
+        <div class="flex items-center gap-sm text-sidebar-muted">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">science</span>
+          <span class="font-body text-body-sm" data-design-text-token="body-sm">Ambiente local</span>
+        </div>
+        <span class="font-label text-label-md text-sidebar-muted/80" data-design-text-token="label-md">Dados de demonstração</span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 p-lg lg:p-2xl">
+      <div class="max-w-[1200px] mx-auto flex flex-col gap-xl">
+        <!-- Top context bar -->
+        <div class="hidden lg:flex items-center justify-between">
+          <div class="flex items-center gap-sm font-label text-label-md text-on-surface-variant">
+            <span data-design-text-token="label-md">Loja virtual</span>
+            <span aria-hidden="true">/</span>
+            <span class="text-on-surface font-medium" data-design-text-token="label-md">Clientes</span>
+          </div>
+          <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface border border-outline-variant font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">science</span>
+            Dados de demonstração
+          </span>
+        </div>
+
+        <!-- Page Header + Search positioned close to title -->
+        <header class="flex flex-col md:flex-row md:items-end justify-between gap-lg">
+          <div class="flex flex-col gap-xs">
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Clientes</h1>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Compare frequência de compra, último pedido e total pago por cliente.
+            </p>
+          </div>
+
+          <label class="w-full md:w-80">
+            <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Buscar por nome ou email</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[18px] text-outline absolute left-md pointer-events-none" aria-hidden="true">search</span>
+              <input id="client-search" type="search" placeholder="Buscar por nome ou email" class="w-full pl-10 pr-md py-sm rounded bg-surface border border-outline-variant font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change">
+            </div>
+          </label>
+        </header>
+
+        <!-- Full-width Customers Table -->
+        <section class="bg-surface border border-outline-variant rounded-lg overflow-hidden flex flex-col">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant bg-surface-container-low">
+                  <th scope="col" class="py-md px-lg font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Cliente</th>
+                  <th scope="col" class="py-md px-lg font-label text-label-md text-on-surface-variant text-right" data-design-text-token="label-md">Pedidos</th>
+                  <th scope="col" class="py-md px-lg font-label text-label-md text-on-surface-variant hidden sm:table-cell" data-design-text-token="label-md">Último pedido</th>
+                  <th scope="col" class="py-md px-lg font-label text-label-md text-on-surface-variant text-right" data-design-text-token="label-md">Total pago</th>
+                </tr>
+              </thead>
+              <tbody id="clients-tbody" class="divide-y divide-outline-variant"></tbody>
+            </table>
+          </div>
+
+          <!-- Empty State -->
+          <div id="clients-empty" class="hidden py-2xl px-lg text-center flex flex-col items-center gap-md">
+            <span class="material-symbols-outlined text-[32px] text-outline" aria-hidden="true">group</span>
+            <div class="flex flex-col gap-xs">
+              <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Nenhum cliente encontrado</p>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Verifique o nome ou email informado.</p>
+            </div>
+            <button id="clear-clients-filters" type="button" class="inline-flex items-center justify-center px-md py-sm rounded bg-surface text-on-surface border border-outline-variant hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary font-label text-label-lg transition-colors duration-state-change">
+              Limpar filtros
+            </button>
+          </div>
+
+          <!-- Pagination -->
+          <div id="clients-pagination" class="px-lg py-md border-t border-outline-variant flex items-center justify-between gap-md">
+            <span id="clients-count" class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">1–6 de 9 clientes</span>
+            <div class="flex items-center gap-sm">
+              <button id="prev-page" type="button" aria-label="Página anterior" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface text-on-surface-variant border border-outline-variant hover:bg-surface-container-low disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+              </button>
+              <span id="page-indicator" class="font-label text-label-md text-on-surface tabular-nums px-xs" data-design-text-token="label-md">1 / 2</span>
+              <button id="next-page" type="button" aria-label="Próxima página" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface text-on-surface-variant border border-outline-variant hover:bg-surface-container-low disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Customer Purchase History Modal -->
+  <div id="client-modal" class="hidden fixed inset-0 z-50 bg-on-background/40 flex items-center justify-center p-lg" role="dialog" aria-modal="true" aria-labelledby="client-modal-title">
+    <div class="bg-surface border border-outline-variant rounded-lg w-full max-w-lg p-xl flex flex-col gap-lg">
+      <div class="flex items-start justify-between gap-md">
+        <div>
+          <h2 id="client-modal-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Histórico de compras</h2>
+          <p id="client-modal-email" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm"></p>
+        </div>
+        <button id="close-client-modal" type="button" aria-label="Fechar histórico" class="p-xs rounded text-on-surface-variant hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="client-modal-body" class="flex flex-col gap-md border-t border-b border-outline-variant py-lg"></div>
+      <div class="flex items-center justify-end gap-sm">
+        <a href="../pedidos/Pedidos.html" class="px-md py-sm rounded bg-surface text-on-surface border border-outline-variant hover:bg-surface-container-low font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Ir para pedidos</a>
+        <button id="done-client-modal" type="button" class="px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('mobile-menu-btn');
+      const closeBtn = document.getElementById('mobile-close-btn');
+      function toggleMenu(open) {
+        sidebar.classList.toggle('hidden', !open);
+        sidebar.classList.toggle('flex', open);
+        backdrop.classList.toggle('hidden', !open);
+      }
+      if (openBtn) openBtn.addEventListener('click', () => toggleMenu(true));
+      if (closeBtn) closeBtn.addEventListener('click', () => toggleMenu(false));
+      if (backdrop) backdrop.addEventListener('click', () => toggleMenu(false));
+
+      const clients = [
+        { name: 'Rafael Martins', email: 'rafael.martins@email.com', orders: 1, lastOrder: '02/12/2026', totalPaid: 198.60, history: '#1047 · 02/12/2026 · Em separação · R$ 198,60' },
+        { name: 'Lucas Ferreira', email: 'lucas.ferreira@email.com', orders: 1, lastOrder: '01/12/2026', totalPaid: 135.80, history: '#1045 · 01/12/2026 · Entregue · R$ 135,80' },
+        { name: 'Beatriz Rocha', email: 'beatriz.rocha@email.com', orders: 1, lastOrder: '01/12/2026', totalPaid: 102.80, history: '#1046 · 01/12/2026 · Enviado · R$ 102,80' },
+        { name: 'Camila Almeida', email: 'camila.almeida@email.com', orders: 1, lastOrder: '02/12/2026', totalPaid: 102.70, history: '#1048 · 02/12/2026 · Em aberto · R$ 102,70' },
+        { name: 'Juliana Mendes', email: 'juliana.mendes@email.com', orders: 1, lastOrder: '29/11/2026', totalPaid: 67.80, history: '#1042 · 29/11/2026 · Enviado · R$ 67,80' },
+        { name: 'Thiago Costa', email: 'thiago.costa@email.com', orders: 1, lastOrder: '30/11/2026', totalPaid: 59.90, history: '#1043 · 30/11/2026 · Entregue · R$ 59,90' },
+        { name: 'Pedro Henrique', email: 'pedro.henrique@email.com', orders: 1, lastOrder: '28/11/2026', totalPaid: 59.90, history: '#1041 · 28/11/2026 · Entregue · R$ 59,90' },
+        { name: 'Fernanda Alves', email: 'fernanda.alves@email.com', orders: 1, lastOrder: '27/11/2026', totalPaid: 30.00, history: '#1040 · 27/11/2026 · Em aberto · R$ 30,00' },
+        { name: 'Mariana Lopes', email: 'mariana.lopes@email.com', orders: 1, lastOrder: '01/12/2026', totalPaid: 0.00, history: '#1044 · 01/12/2026 · Cancelado · R$ 42,80' }
+      ];
+
+      let currentPage = 1;
+      const pageSize = 6;
+      const searchEl = document.getElementById('client-search');
+      const tbody = document.getElementById('clients-tbody');
+      const emptyEl = document.getElementById('clients-empty');
+      const paginationEl = document.getElementById('clients-pagination');
+      const countEl = document.getElementById('clients-count');
+      const pageIndicator = document.getElementById('page-indicator');
+      const prevBtn = document.getElementById('prev-page');
+      const nextBtn = document.getElementById('next-page');
+
+      function formatBRL(val) {
+        return 'R$ ' + val.toFixed(2).replace('.', ',');
+      }
+
+      function render() {
+        const q = searchEl.value.trim().toLowerCase();
+        const filtered = clients.filter((c) => !q || c.name.toLowerCase().includes(q) || c.email.toLowerCase().includes(q));
+
+        const total = filtered.length;
+        const totalPages = Math.max(1, Math.ceil(total / pageSize));
+        if (currentPage > totalPages) currentPage = totalPages;
+
+        if (total === 0) {
+          tbody.innerHTML = '';
+          emptyEl.classList.remove('hidden');
+          paginationEl.classList.add('hidden');
+          return;
+        }
+
+        emptyEl.classList.add('hidden');
+        paginationEl.classList.remove('hidden');
+
+        const start = (currentPage - 1) * pageSize;
+        const pageItems = filtered.slice(start, start + pageSize);
+
+        tbody.innerHTML = pageItems.map((c) => `
+          <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+            <td class="py-md px-lg">
+              <div class="flex flex-col">
+                <button type="button" data-client-email="${c.email}" class="self-start inline-flex items-center gap-xs font-title text-title-sm text-primary hover:text-primary-hover hover:underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+                  <span>${c.name}</span>
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">chevron_right</span>
+                </button>
+                <span class="font-body text-body-sm text-on-surface-variant">${c.email}</span>
+              </div>
+            </td>
+            <td class="py-md px-lg text-right whitespace-nowrap">
+              <span class="font-body text-body-md text-on-surface tabular-nums">${c.orders}</span>
+            </td>
+            <td class="py-md px-lg whitespace-nowrap hidden sm:table-cell">
+              <span class="font-body text-body-md text-on-surface-variant tabular-nums">${c.lastOrder}</span>
+            </td>
+            <td class="py-md px-lg text-right whitespace-nowrap">
+              <span class="font-title text-title-sm text-on-surface tabular-nums">${formatBRL(c.totalPaid)}</span>
+            </td>
+          </tr>
+        `).join('');
+
+        const end = Math.min(start + pageSize, total);
+        countEl.textContent = `${start + 1}–${end} de ${total} clientes`;
+        pageIndicator.textContent = `${currentPage} / ${totalPages}`;
+        prevBtn.disabled = currentPage === 1;
+        nextBtn.disabled = currentPage === totalPages;
+
+        document.querySelectorAll('[data-client-email]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const client = clients.find((x) => x.email === btn.getAttribute('data-client-email'));
+            if (!client) return;
+            document.getElementById('client-modal-title').textContent = client.name;
+            document.getElementById('client-modal-email').textContent = client.email;
+            document.getElementById('client-modal-body').innerHTML = `
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface-variant">Total pago acumulado</span>
+                <span class="font-title text-title-md text-on-surface tabular-nums">${formatBRL(client.totalPaid)}</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-md text-on-surface-variant">Pedidos registrados</span>
+                <p class="font-body text-body-md text-on-surface tabular-nums">${client.history}</p>
+              </div>
+            `;
+            document.getElementById('client-modal').classList.remove('hidden');
+          });
+        });
+      }
+
+      searchEl.addEventListener('input', () => { currentPage = 1; render(); });
+      document.getElementById('clear-clients-filters').addEventListener('click', () => {
+        searchEl.value = '';
+        currentPage = 1;
+        render();
+      });
+
+      prevBtn.addEventListener('click', () => { if (currentPage > 1) { currentPage--; render(); } });
+      nextBtn.addEventListener('click', () => { currentPage++; render(); });
+
+      function closeModal() { document.getElementById('client-modal').classList.add('hidden'); }
+      document.getElementById('close-client-modal').addEventListener('click', closeModal);
+      document.getElementById('done-client-modal').addEventListener('click', closeModal);
+
+      render();
+    })();
+  </script>
+
+
+</body></html>
